@@ -85,6 +85,24 @@ describe('JSONSchemaToZod', () => {
       expect(schema.parse('https://example.com')).toBe('https://example.com')
       expect(() => schema.parse('not-a-url')).toThrow()
     })
+
+    it('validates ipv4 format', () => {
+      const schema = jsonSchemaToZod({ type: 'string', format: 'ipv4' })
+      
+      expect(schema.parse('192.168.1.1')).toBe('192.168.1.1')
+      expect(schema.parse('10.0.0.1')).toBe('10.0.0.1')
+      expect(schema.parse('255.255.255.255')).toBe('255.255.255.255')
+      expect(() => schema.parse('256.1.1.1')).toThrow()
+      expect(() => schema.parse('not-an-ip')).toThrow()
+    })
+
+    it('validates ipv6 format', () => {
+      const schema = jsonSchemaToZod({ type: 'string', format: 'ipv6' })
+      
+      expect(schema.parse('2001:0db8:85a3:0000:0000:8a2e:0370:7334')).toBe('2001:0db8:85a3:0000:0000:8a2e:0370:7334')
+      expect(schema.parse('::')).toBe('::')
+      expect(() => schema.parse('not-an-ipv6')).toThrow()
+    })
   })
 
   describe('number constraints', () => {

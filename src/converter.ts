@@ -5,7 +5,7 @@
  * version conflicts that occur with bundled dependencies.
  */
 import { z, type ZodTypeAny } from 'zod'
-import type { JSONSchema, ConvertOptions } from './types.js'
+import type { JSONSchema, ConvertOptions } from './types'
 
 /**
  * Converts JSON Schema to Zod schemas at runtime.
@@ -181,10 +181,18 @@ export class JSONSchemaToZod {
           zodSchema = (zodSchema as z.ZodString).time()
           break
         case 'ipv4':
-          zodSchema = (zodSchema as z.ZodString).ip({ version: 'v4' })
+          // IPv4 pattern validation
+          zodSchema = (zodSchema as z.ZodString).regex(
+            /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/,
+            'Invalid IPv4 address',
+          )
           break
         case 'ipv6':
-          zodSchema = (zodSchema as z.ZodString).ip({ version: 'v6' })
+          // IPv6 pattern validation (simplified)
+          zodSchema = (zodSchema as z.ZodString).regex(
+            /^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$|^::$|^([0-9a-fA-F]{1,4}:){1,7}:$|^([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}$|^([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}$|^([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}$|^([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}$|^([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}$|^[0-9a-fA-F]{1,4}:(:[0-9a-fA-F]{1,4}){1,6}$|^:(:[0-9a-fA-F]{1,4}){1,7}$|^::(ffff(:0{1,4})?:)?((25[0-5]|(2[0-4]|1?[0-9])?[0-9])\.){3}(25[0-5]|(2[0-4]|1?[0-9])?[0-9])$/i,
+            'Invalid IPv6 address',
+          )
           break
         // Other formats are informational only
       }

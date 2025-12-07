@@ -31,11 +31,11 @@
  * @packageDocumentation
  */
 
-export { JSONSchemaToZod, jsonSchemaToZod } from './converter.js'
+export { JSONSchemaToZod, jsonSchemaToZod } from './converter'
 export type {
   JSONSchema,
   JSONSchemaType,
   JSONSchemaStringFormat,
   ConvertOptions,
-} from './types.js'
+} from './types'
 
